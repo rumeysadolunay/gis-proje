@@ -1,0 +1,168 @@
+{
+ "source_files": {
+  "ProjeSonGIS.qgz": "b95b86e3ef7882252fcf2644cc923290cb59ba1b38f82db0aec839f8e99f9033",
+  "ghspop.tif": "73a8ab1c07227e6ec96ff2a66ef10115c8e659cf7b57c2328c11d6728e2ac170",
+  "ghspop.tif.aux.xml": "78823eb5f51c377fc52b4ae7372bf8846ebd1025b51710d1911fd71708a08392",
+  "lstson.png": "189512edd3f2304c6c6366ce50c4b7e8b78042556eab7ceb98eda0c6f2e4eebd",
+  "veri.gpkg": "d5dba84fb0ef9d2787be367c5335abf378d731378327a020befd497a6aa5126d"
+ },
+ "districts": {
+  "layer": "ilcesinirlariveveritabani",
+  "crs": "EPSG:4326",
+  "geometry": [
+   "MultiPolygon",
+   "Polygon"
+  ],
+  "count": 39,
+  "fields": [
+   "osm_id",
+   "district_name",
+   "district_id",
+   "area_osm_km2",
+   "area_hgm_km2",
+   "area_diff_km2",
+   "area_diff_pct",
+   "pop_ghs_2025",
+   "pop_tuik_2025",
+   "vulnerable_pop",
+   "vulnerable_pop_pct",
+   "pop_diff",
+   "pop_diff_pct",
+   "pop_cal_factor",
+   "hot_pct_temp",
+   "green_per_capita",
+   "park_ghs_temp",
+   "hot_pop_ghs",
+   "park_def_pct",
+   "hot_pop_tuik",
+   "park_def_pop_tuik",
+   "norm_heat",
+   "norm_green",
+   "norm_vuln",
+   "norm_park"
+  ],
+  "percent_format": "0-100",
+  "issues": [],
+  "file": "districts.geojson",
+  "features": 39,
+  "bytes": 1123742,
+  "simplify_m": null
+ },
+ "hotspots": {
+  "file": "hotspots.geojson",
+  "features": 2473,
+  "bytes": 1153249,
+  "simplify_m": null
+ },
+ "green_inventory": {
+  "file": "green_inventory.geojson",
+  "features": 8664,
+  "bytes": 7368031,
+  "simplify_m": 1.0
+ },
+ "green_coverage": {
+  "file": "green_coverage.geojson",
+  "features": 1,
+  "bytes": 4800941,
+  "simplify_m": 1.0
+ },
+ "buffers": {
+  "file": "buffers.geojson",
+  "features": 642,
+  "bytes": 1416582,
+  "simplify_m": 1.0
+ },
+ "lst": {
+  "original_sha256": "189512edd3f2304c6c6366ce50c4b7e8b78042556eab7ceb98eda0c6f2e4eebd",
+  "size": [
+   3507,
+   2480
+  ],
+  "mode": "RGBA",
+  "dpi": [
+   299.9486,
+   299.9486
+  ],
+  "alpha_values_in_original": [
+   255
+  ],
+  "transparent_fraction": 0.8629231168998409,
+  "georeference": {
+   "crs": "EPSG:32635",
+   "ulx": 554130.1376615327,
+   "uly": 4653340.734980527,
+   "pixel_m": 67.72427453950279,
+   "method": "footprint fit to lst2.tif (see scripts/register_lst.py)"
+  },
+  "web_overlay": {
+   "image": "data/lst/lst_overlay_3857.png",
+   "bounds": [
+    [
+     40.46806028922777,
+     27.638988601913763
+    ],
+    [
+     42.030241560793144,
+     30.5196326108599
+    ]
+   ],
+   "original": "data/lst/lstson_original.png",
+   "width": 5340,
+   "height": 3852,
+   "source_size": [
+    3507,
+    2480
+   ]
+  }
+ },
+ "ghspop": {
+  "crs": "EPSG:3857",
+  "shape": [
+   867,
+   1541
+  ],
+  "res": [
+   160.32352790395842,
+   133.2381381776244
+  ],
+  "nodata": -9999.0,
+  "max": 1853.8255615234375,
+  "sum": 11788547.26084905,
+  "image": "data/ghspop_3857.png",
+  "bounds": [
+   [
+    40.802497325469105,
+    27.882580015246983
+   ],
+   [
+    41.58335566948692,
+    30.101944789011544
+   ]
+  ],
+  "breaks": [
+   0,
+   10,
+   50,
+   100,
+   250,
+   500,
+   1000,
+   1853.8255615234375
+  ],
+  "colors": [
+   "#fff5eb",
+   "#fdd5ad",
+   "#fdae6b",
+   "#f98a3c",
+   "#e6550d",
+   "#b63c06",
+   "#7f2704"
+  ],
+  "unit": "persons per cell",
+  "cell_size_m": [
+   160.32352790395842,
+   133.2381381776244
+  ],
+  "note": "GHS-POP 2025 counts per raster cell as supplied (nominal 100 m, stored in EPSG:3857)."
+ }
+}

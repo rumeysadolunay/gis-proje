@@ -1,0 +1,20 @@
+{
+ "image": "data/lst/lst_overlay_3857.png",
+ "bounds": [
+  [
+   40.46806028922777,
+   27.638988601913763
+  ],
+  [
+   42.030241560793144,
+   30.5196326108599
+  ]
+ ],
+ "original": "data/lst/lstson_original.png",
+ "width": 5340,
+ "height": 3852,
+ "source_size": [
+  3507,
+  2480
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "image": "data/ghspop_3857.png",
+ "bounds": [
+  [
+   40.802497325469105,
+   27.882580015246983
+  ],
+  [
+   41.58335566948692,
+   30.101944789011544
+  ]
+ ],
+ "breaks": [
+  0,
+  10,
+  50,
+  100,
+  250,
+  500,
+  1000,
+  1853.8255615234375
+ ],
+ "colors": [
+  "#fff5eb",
+  "#fdd5ad",
+  "#fdae6b",
+  "#f98a3c",
+  "#e6550d",
+  "#b63c06",
+  "#7f2704"
+ ],
+ "unit": "persons per cell",
+ "cell_size_m": [
+  160.32352790395842,
+  133.2381381776244
+ ],
+ "note": "GHS-POP 2025 counts per raster cell as supplied (nominal 100 m, stored in EPSG:3857)."
+}
