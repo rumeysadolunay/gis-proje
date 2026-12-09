@@ -15,9 +15,14 @@ export default function LayerPanel(p: {
 }) {
   const t = DICT[p.lang];
   const gName = { env: t.grpEnv, pop: t.grpPop, access: t.grpAccess, decision: t.grpDecision };
-  const bmName: Record<BasemapId, string> = { light: t.bmLight, osm: t.bmOsm, dark: t.bmDark, sat: t.bmSat };
+  const bmName: Record<BasemapId, string> = { osm: t.bmOsm, sat: t.bmSat };
   return (
     <section className="panel-section">
+      <div className="section-head">
+        <div>
+          <h2>{t.mapLayers}</h2>
+        </div>
+      </div>
       <h3>{t.basemap}</h3>
       <div className="seg">
         {(Object.keys(BASEMAPS) as BasemapId[]).map((b) => (

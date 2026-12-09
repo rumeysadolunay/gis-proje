@@ -13,13 +13,19 @@ export default function Legend(p: {
   scored: ScoredDistrict[] | null;
   method: string | null;
   ghs: GhsMeta | null;
+  open: boolean;
+  setOpen: (o: boolean) => void;
 }) {
   const t = DICT[p.lang];
   const active = LAYERS.filter((l) => p.layers[l.id].on);
   if (!active.length) return null;
   return (
-    <div className="legend">
-      {active.map((l) => {
+    <div className={`legend ${p.open ? '' : 'closed'}`}>
+      <button className="legend-head" onClick={() => p.setOpen(!p.open)} aria-expanded={p.open}>
+        <span>{t.legend}</span>
+        <span className="chev">{p.open ? '▾' : '▴'}</span>
+      </button>
+      {p.open && active.map((l) => {
         if (l.id === 'lst')
           return (
             <details key={l.id} className="lg-block" open>

@@ -119,7 +119,7 @@ export default function CompareView(p: {
               <b>{title(s, i ? t.scenarioB : t.scenarioA)}</b>
               <button onClick={() => p.clear(i as 0 | 1)}>{t.clear}</button>
             </div>
-            <CompareMap fc={p.fc} sc={s} basemap="light" register={register} onPick={p.onPick} lang={p.lang} />
+            <CompareMap fc={p.fc} sc={s} basemap="osm" register={register} onPick={p.onPick} lang={p.lang} />
           </div>
         ))}
         <div className="cmp-legend">

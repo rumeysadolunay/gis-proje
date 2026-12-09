@@ -14,6 +14,18 @@ import { scoreDistricts, weightsValid } from './mcda/wlc';
 
 type Tab = 'map' | 'priority' | 'compare';
 
+const MQ = '(max-width: 760px)';
+function useIsMobile() {
+  const [m, setM] = useState(() => window.matchMedia(MQ).matches);
+  useEffect(() => {
+    const q = window.matchMedia(MQ);
+    const h = () => setM(q.matches);
+    q.addEventListener('change', h);
+    return () => q.removeEventListener('change', h);
+  }, []);
+  return m;
+}
+
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('lang') as Lang) || 'tr');
   const t = DICT[lang];
@@ -21,7 +33,7 @@ export default function App() {
   const [err, setErr] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('map');
   const [layers, setLayers] = useState(initialLayerState);
-  const [basemap, setBasemap] = useState<BasemapId>('light');
+  const [basemap, setBasemap] = useState<BasemapId>('osm');
   const [loading, setLoading] = useState<Partial<Record<LayerId, boolean>>>({});
   const [method, setMethod] = useState<MethodId | null>(null);
   const [ahp, setAhp] = useState<AhpInputs>(initialAhp);
@@ -29,9 +41,11 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [focus, setFocus] = useState<FocusRequest | null>(null);
   const [resetNonce, setResetNonce] = useState(0);
-  const [left, setLeft] = useState(() => window.innerWidth > 760);
+  const mobile = useIsMobile();
+  const [left, setLeft] = useState(() => !window.matchMedia(MQ).matches);
   const [right, setRight] = useState(false);
-  const [bottom, setBottom] = useState(true);
+  const [bottom, setBottom] = useState(() => !window.matchMedia(MQ).matches);
+  const [legendOpen, setLegendOpen] = useState(() => !window.matchMedia(MQ).matches);
   const [scenarios, setScenarios] = useState<[Scenario | null, Scenario | null]>([null, null]);
   const [query, setQuery] = useState('');
   const [ghs, setGhs] = useState<{ breaks: number[]; colors: string[] } | null>(null);
@@ -66,8 +80,15 @@ export default function App() {
 
   const pick = useCallback((id: number | null) => {
     setSelectedId(id);
-    if (id !== null) setRight(true);
+    if (id !== null) {
+      setRight(true);
+      if (window.matchMedia(MQ).matches) setLeft(false);
+    }
   }, []);
+  const goTab = (k: Tab) => {
+    setTab(k);
+    if (mobile) setLeft(false);
+  };
   const pickAndZoom = useCallback((id: number) => {
     pick(id);
     setFocus({ id, nonce: Date.now() });
@@ -101,7 +122,7 @@ export default function App() {
   const selected = selectedId !== null ? byId.get(selectedId) ?? null : null;
 
   return (
-    <div className={`app ${left ? '' : 'no-left'} ${right && tab !== 'compare' ? '' : 'no-right'}`}>
+    <div className={`app ${left ? '' : 'no-left'} ${right && tab !== 'compare' ? '' : 'no-right'} ${mobile ? 'is-mobile' : ''}`}>
       <header>
         <div className="brand">
           <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden>
@@ -115,7 +136,7 @@ export default function App() {
         </div>
         <nav>
           {(['map', 'priority', 'compare'] as Tab[]).map((k) => (
-            <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
+            <button key={k} className={tab === k ? 'on' : ''} onClick={() => goTab(k)}>
               {k === 'map' ? t.tabMap : k === 'priority' ? t.tabPriority : t.tabCompare}
               {k === 'compare' && <span className="badge">{scenarios.filter(Boolean).length}/2</span>}
             </button>
@@ -147,6 +168,10 @@ export default function App() {
 
       <aside className="left">
         <button className="collapse" onClick={() => setLeft(!left)} title={t.layerPanel}>{left ? '‹' : '›'}</button>
+        <div className="drawer-head">
+          <b>{t.layerPanel}</b>
+          <button className="icon" onClick={() => setLeft(false)} aria-label={t.close}>×</button>
+        </div>
         <div className="scroll">
               <McdaPanel
                 lang={lang}
@@ -189,7 +214,7 @@ export default function App() {
                 else el.requestFullscreen?.();
               }}>⛶</button>
             </div>
-            <Legend lang={lang} layers={layers} fc={fc} scored={scored} method={result?.weights ? methodLabel(t, result.method) : null} ghs={ghs} />
+            <Legend open={legendOpen} setOpen={setLegendOpen} lang={lang} layers={layers} fc={fc} scored={scored} method={result?.weights ? methodLabel(t, result.method) : null} ghs={ghs} />
             {!right && selected && (
               <button className="reopen-right" onClick={() => setRight(true)}>{t.districtInfo}: {selected.district_name}</button>
             )}
@@ -219,6 +244,7 @@ export default function App() {
       {tab !== 'compare' && (
         <aside className="right">
           <button className="collapse" onClick={() => setRight(!right)} title={t.districtInfo}>{right ? '›' : '‹'}</button>
+          <div className="sheet-handle" onClick={() => setRight(false)} />
           <div className="scroll">
             <h3 className="right-title">{t.districtInfo}</h3>
             <DistrictPanel
@@ -234,6 +260,26 @@ export default function App() {
             />
           </div>
         </aside>
+      )}
+      {mobile && (
+        <nav className="mobile-nav">
+          <button className={left ? 'on' : ''} onClick={() => setLeft(!left)}>
+            <svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5zm-8.5 9L12 16.3 20.5 12 22 12.8 12 18 2 12.8z" /></svg>
+            <span>{t.panelBtn}</span>
+          </button>
+          {(['map', 'priority', 'compare'] as Tab[]).map((k) => (
+            <button key={k} className={tab === k && !left ? 'on' : ''} onClick={() => goTab(k)}>
+              {k === 'map' ? (
+                <svg viewBox="0 0 24 24"><path d="M9 3 3 5.5v15.5l6-2.5 6 2.5 6-2.5V3l-6 2.5L9 3zm0 2.2 6 2.5v11.1l-6-2.5V5.2z" /></svg>
+              ) : k === 'priority' ? (
+                <svg viewBox="0 0 24 24"><path d="M4 20h3V10H4v10zm6 0h3V4h-3v16zm6 0h3v-7h-3v7z" /></svg>
+              ) : (
+                <svg viewBox="0 0 24 24"><path d="M3 5h8v14H3V5zm10 0h8v14h-8V5zm2 2v10h4V7h-4z" /></svg>
+              )}
+              <span>{k === 'map' ? t.navMap : k === 'priority' ? t.navPriority : t.navCompare}</span>
+            </button>
+          ))}
+        </nav>
       )}
     </div>
   );

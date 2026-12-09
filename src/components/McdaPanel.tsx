@@ -57,10 +57,14 @@ export default function McdaPanel(p: {
   const valid = !!p.result?.weights;
   return (
     <section className="panel-section">
-      <h3>
-        {t.mcda} <InfoTip text={t.info.mcda} />
-      </h3>
-      <div className="hint">{t.chooseMethod}</div>
+      <div className="section-head">
+        <div>
+          <h2>{t.mcda}</h2>
+          <div className="section-sub">{t.mcdaSub}</div>
+        </div>
+        <InfoTip text={t.info.mcda} />
+      </div>
+      <div className="hint step">{t.chooseMethod}</div>
       <div className="methods">
         {methods.map((m) => (
           <label key={m.id} className={`method ${p.method === m.id ? 'on' : ''}`}>

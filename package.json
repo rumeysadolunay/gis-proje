@@ -11,6 +11,7 @@
     "prepare-data": "python scripts/prepare_data.py"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
     "jspdf": "^2.5.2",
     "jspdf-autotable": "^3.8.4",
     "leaflet": "^1.9.4",
