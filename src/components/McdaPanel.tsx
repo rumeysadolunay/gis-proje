@@ -111,17 +111,30 @@ function AhpForm(p: { lang: Lang; t: T; ahp: AhpInputs; setAhp: (a: AhpInputs) =
         <>
           <div className="hint">{t.ahpExistingNote}</div>
           {CRITERIA.map((c) => (
-            <label key={c} className="wfield">
+            <div key={c} className="wfield">
               <i style={{ background: CRITERION_COLOR[c] }} />
               <span>{criterionLabel(t, c)}</span>
               <input
+                className="wnum"
                 inputMode="decimal"
                 value={ahp.pct[c]}
                 placeholder="%"
+                aria-label={criterionLabel(t, c)}
                 onChange={(e) => p.setAhp({ ...ahp, pct: { ...ahp.pct, [c]: e.target.value } })}
               />
               <em>%</em>
-            </label>
+              <span />
+              <input
+                className="wslider"
+                type="range"
+                min={0}
+                max={100}
+                step={1}
+                value={Number((ahp.pct[c] || '0').replace(',', '.')) || 0}
+                aria-label={criterionLabel(t, c)}
+                onChange={(e) => p.setAhp({ ...ahp, pct: { ...ahp.pct, [c]: e.target.value } })}
+              />
+            </div>
           ))}
           <div className={`total ${Math.abs(total - 100) <= 0.1 ? 'ok' : 'bad'}`}>
             {t.total}: {fmt(p.lang, total, 2)}%

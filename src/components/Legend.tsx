@@ -22,24 +22,24 @@ export default function Legend(p: {
       {active.map((l) => {
         if (l.id === 'lst')
           return (
-            <div key={l.id} className="lg-block">
-              <div className="lg-title">{l.label(t)}</div>
+            <details key={l.id} className="lg-block" open>
+              <summary className="lg-title">{l.label(t)}</summary>
               <div className="lst-ramp" />
               <div className="lg-ends"><span>{t.lstLow}</span><span>{t.lstHigh}</span></div>
               <div className="lg-note">{t.lstLegendNote}</div>
-            </div>
+            </details>
           );
         if (l.id === 'ghspop' && p.ghs)
           return (
-            <div key={l.id} className="lg-block">
-              <div className="lg-title">{l.label(t)} <span className="unit">({t.ghsUnit})</span></div>
+            <details key={l.id} className="lg-block" open>
+              <summary className="lg-title">{l.label(t)} <span className="unit">({t.ghsUnit})</span></summary>
               {p.ghs.colors.map((c, i) => (
                 <div className="lg-row" key={c}>
                   <i style={{ background: c }} />
                   {fmt(p.lang, p.ghs!.breaks[i], 0)} – {fmt(p.lang, p.ghs!.breaks[i + 1], 0)}
                 </div>
               ))}
-            </div>
+            </details>
           );
         if (l.kind === 'vector')
           return (
@@ -59,8 +59,8 @@ export default function Legend(p: {
         if (l.kind === 'choro') {
           const br = quantileBreaks(p.fc.features.map((f) => f.properties[l.field!] as number));
           return (
-            <div key={l.id} className="lg-block">
-              <div className="lg-title">{l.label(t)} <span className="unit">({l.unit!(t)})</span></div>
+            <details key={l.id} className="lg-block" open>
+              <summary className="lg-title">{l.label(t)} <span className="unit">({l.unit!(t)})</span></summary>
               {l.ramp!.map((c, i) => (
                 <div className="lg-row" key={c}>
                   <i style={{ background: c }} />
@@ -68,7 +68,7 @@ export default function Legend(p: {
                 </div>
               ))}
               <div className="lg-note">{p.lang === 'tr' ? 'Sınıflar: 5 eşit sayılı dilim (kantil)' : 'Classes: 5 quantiles'}</div>
-            </div>
+            </details>
           );
         }
         if (l.kind === 'priority') {
@@ -76,8 +76,8 @@ export default function Legend(p: {
           const counts = [0, 0, 0, 0, 0];
           p.scored.forEach((s) => counts[s.cls]++);
           return (
-            <div key={l.id} className="lg-block">
-              <div className="lg-title">{l.label(t)}</div>
+            <details key={l.id} className="lg-block" open>
+              <summary className="lg-title">{l.label(t)}</summary>
               <div className="lg-sub">{t.activeMethod}: <b>{p.method}</b></div>
               {[4, 3, 2, 1, 0].map((i) => (
                 <div className="lg-row" key={i}>
@@ -87,7 +87,7 @@ export default function Legend(p: {
                 </div>
               ))}
               <div className="lg-note">{t.relNote}</div>
-            </div>
+            </details>
           );
         }
         return null;
