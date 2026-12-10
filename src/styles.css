@@ -64,6 +64,8 @@ header nav .badge { margin-left: 6px; font-size: 10px; background: var(--sage); 
 .lang { display: flex; gap: 2px; background: rgba(0,0,0,.16); padding: 3px; border-radius: 10px; }
 .lang button { padding: 5px 9px; font-size: 12px; }
 .search { position: relative; }
+.logout { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9px; color: #CFDDD3; background: rgba(0,0,0,.16); transition: background .15s, color .15s; flex: none; }
+.logout:hover { background: rgba(255,255,255,.12); color: #fff; }
 .search input { width: 190px; border-radius: 9px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9D8CD' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 9px center / 14px; color: #fff; padding: 7px 10px 7px 30px; transition: background-color .15s, width .2s; }
 .search input:focus { background-color: rgba(255,255,255,.14); outline: none; border-color: rgba(255,255,255,.3); }
 .search input::placeholder { color: #B8CCBF; }

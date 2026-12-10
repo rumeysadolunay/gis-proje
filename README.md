@@ -44,6 +44,12 @@ No numerical temperature legend is shown because the PNG carries no values.
 The inventory has no area attribute, and buffer attributes are not unique keys, so eligible parks cannot be identified
 from the attributes alone. They are therefore not shown as a separate layer. Their reach is shown by the 300 m buffer layer.
 
+## Access control
+
+`middleware.ts` (Vercel Routing Middleware) protects the whole deployment, including the data files, with a sign-in page and an HttpOnly session cookie that lasts 7 days. Sign out with the button in the header or at `/__auth/logout`.
+Set `AUTH_USERNAME` and `AUTH_PASSWORD` under Vercel → Settings → Environment Variables to change the account, then redeploy. If these are not set, the built-in account is used. Only a hash of its password is stored in the code.
+The middleware does not run under `npm run dev`, so local development stays open.
+
 ## Local development
 
 ```bash

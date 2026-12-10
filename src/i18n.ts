@@ -172,6 +172,7 @@ const tr = {
   navPriority: 'Analiz',
   navCompare: 'Karşılaştır',
   close: 'Kapat',
+  logout: 'Çıkış yap',
   mapLayers: 'Harita katmanları',
 };
 
@@ -349,6 +350,7 @@ const en: Dict = {
   navPriority: 'Priority',
   navCompare: 'Compare',
   close: 'Close',
+  logout: 'Sign out',
   mapLayers: 'Map layers',
 };
 
